@@ -1,0 +1,13 @@
+.idea/
+.vscode/
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+.DS_Store
+packages/
+TestResults/
+*.log
+.env
+.dockerignore
