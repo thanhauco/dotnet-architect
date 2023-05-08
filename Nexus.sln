@@ -9,6 +9,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "BuildingBlocks", "BuildingB
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nexus.Common", "src\BuildingBlocks\Nexus.Common\Nexus.Common.csproj", "{03A17CE5-C564-44A9-924A-BD3701B5AA39}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nexus.EventBus", "src\BuildingBlocks\Nexus.EventBus\Nexus.EventBus.csproj", "{0EBD9C5D-209C-48CA-9449-03CAE616B7FE}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -31,6 +33,18 @@ Global
 		{03A17CE5-C564-44A9-924A-BD3701B5AA39}.Release|x64.Build.0 = Release|Any CPU
 		{03A17CE5-C564-44A9-924A-BD3701B5AA39}.Release|x86.ActiveCfg = Release|Any CPU
 		{03A17CE5-C564-44A9-924A-BD3701B5AA39}.Release|x86.Build.0 = Release|Any CPU
+		{0EBD9C5D-209C-48CA-9449-03CAE616B7FE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0EBD9C5D-209C-48CA-9449-03CAE616B7FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0EBD9C5D-209C-48CA-9449-03CAE616B7FE}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{0EBD9C5D-209C-48CA-9449-03CAE616B7FE}.Debug|x64.Build.0 = Debug|Any CPU
+		{0EBD9C5D-209C-48CA-9449-03CAE616B7FE}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{0EBD9C5D-209C-48CA-9449-03CAE616B7FE}.Debug|x86.Build.0 = Debug|Any CPU
+		{0EBD9C5D-209C-48CA-9449-03CAE616B7FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0EBD9C5D-209C-48CA-9449-03CAE616B7FE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0EBD9C5D-209C-48CA-9449-03CAE616B7FE}.Release|x64.ActiveCfg = Release|Any CPU
+		{0EBD9C5D-209C-48CA-9449-03CAE616B7FE}.Release|x64.Build.0 = Release|Any CPU
+		{0EBD9C5D-209C-48CA-9449-03CAE616B7FE}.Release|x86.ActiveCfg = Release|Any CPU
+		{0EBD9C5D-209C-48CA-9449-03CAE616B7FE}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -38,5 +52,6 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{90298CBA-BD6F-3A0A-69D5-97CAD7B05E7E} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{03A17CE5-C564-44A9-924A-BD3701B5AA39} = {90298CBA-BD6F-3A0A-69D5-97CAD7B05E7E}
+		{0EBD9C5D-209C-48CA-9449-03CAE616B7FE} = {90298CBA-BD6F-3A0A-69D5-97CAD7B05E7E}
 	EndGlobalSection
 EndGlobal
