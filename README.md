@@ -24,6 +24,21 @@
 
 ## 🏗 Architecture
 
+### System Context
+```ascii
++-------------+        +-------------+        +-------------+
+|   Web App   |------->| API Gateway |------->| Microservices|
+| (Blazor/JS) | HTTPS  |   (YARP)    | gRPC   | (Identity,   |
++-------------+        +-------------+ REST   |  Catalog,    |
+       ^                                      |  Basket,     |
+       |                                      |  Ordering)   |
+       |                                      +-------------+
++-------------+                                      |
+| Mobile App  |                                      |
+|   (MAUI)    |--------------------------------------+
++-------------+
+```
+
 ### Services
 - **Identity Service**: Centralized authentication provider.
 - **Catalog Service**: Product management with NoSQL.
