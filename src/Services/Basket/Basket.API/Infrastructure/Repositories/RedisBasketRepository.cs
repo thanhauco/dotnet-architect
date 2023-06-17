@@ -1,0 +1,54 @@
+using Basket.API.Model;
+using StackExchange.Redis;
+using System.Text.Json;
+
+namespace Basket.API.Infrastructure.Repositories;
+
+public class RedisBasketRepository : IBasketRepository
+{
+    private readonly ILogger<RedisBasketRepository> _logger;
+    private readonly ConnectionMultiplexer _redis;
+    private readonly IDatabase _database;
+
+    public RedisBasketRepository(ILogger<RedisBasketRepository> logger, ConnectionMultiplexer redis)
+    {
+        _logger = logger;
+        _redis = redis;
+        _database = redis.GetDatabase();
+    }
+
+    public async Task<bool> DeleteBasketAsync(string id)
+    {
+        return await _database.KeyDeleteAsync(id);
+    }
+
+    public async Task<CustomerBasket> GetBasketAsync(string customerId)
+    {
+        var data = await _database.StringGetAsync(customerId);
+
+        if (data.IsNullOrEmpty)
+        {
+            return null;
+        }
+
+        return JsonSerializer.Deserialize<CustomerBasket>(data, new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true
+        });
+    }
+
+    public async Task<CustomerBasket> UpdateBasketAsync(CustomerBasket basket)
+    {
+        var created = await _database.StringSetAsync(basket.BuyerId, JsonSerializer.Serialize(basket));
+
+        if (!created)
+        {
+            _logger.LogInformation("Problem occur persisting the item.");
+            return null;
+        }
+
+        _logger.LogInformation("Basket item persisted succesfully.");
+
+        return await GetBasketAsync(basket.BuyerId);
+    }
+}
